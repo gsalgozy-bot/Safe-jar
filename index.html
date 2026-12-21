@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساحة أمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #fdf0ea;
+      --pink-light: #fce4ec;
+      --pink: #e8a2b3;
+      --pink-dark: #c96f86;
+      --warm-text: #563f43;
+      --soft-text: #8c6d73;
+      --card-bg: #fffaf8;
+      --ribbon: #fdecef;
+      --ribbon-border: #efc5ce;
+      --shadow: 0 18px 40px rgba(201, 111, 134, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(244, 194, 206, 0.45), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(253, 224, 212, 0.65), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--warm-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(255, 250, 248, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 162, 179, 0.35);
+      border-radius: 32px;
+      padding: 28px 22px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeInSoft 0.45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeInSoft {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* شاشة البداية */
+    .intro-heart {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+    }
+
+    .intro-text {
+      font-size: 1.16rem;
+      line-height: 1.95;
+      font-weight: 500;
+      color: var(--warm-text);
+      background: var(--card-bg);
+      border: 1px dashed rgba(232, 162, 179, 0.7);
+      border-radius: 24px;
+      padding: 26px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 24px rgba(201, 111, 134, 0.08);
+    }
+
+    .next-btn {
+      font-family: inherit;
+      background: var(--pink-dark);
+      color: #fff;
+      border: none;
+      padding: 12px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(201, 111, 134, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .next-btn:hover {
+      background: #b75f76;
+      transform: translateY(-2px);
+    }
+
+    /* شاشة الاختيارات */
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #8f475a;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--soft-text);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .choice-card {
+      font-family: inherit;
+      width: 100%;
+      background: #fffdfb;
+      border: 1.5px solid rgba(232, 162, 179, 0.45);
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: right;
+      box-shadow: 0 8px 20px rgba(201, 111, 134, 0.07);
+      transition: all 0.25s ease;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink-dark);
+      box-shadow: 0 12px 24px rgba(201, 111, 134, 0.14);
+    }
+
+    .choice-info strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--warm-text);
+      margin-bottom: 3px;
+    }
+
+    .choice-info span {
+      font-size: 0.86rem;
+      color: var(--soft-text);
+    }
+
+    .choice-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* شاشة الجرة */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      font-family: inherit;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--pink-dark);
+      color: #fff;
+    }
+
+    .scene {
+      perspective: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 255px;
+      margin: 6px 0 12px;
+    }
+
+    .jar-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      transform-style: preserve-3d;
+      animation: slow3DSpin 9s ease-in-out infinite;
+      filter: drop-shadow(0 24px 28px rgba(196, 108, 132, 0.22));
+    }
+
+    .jar-btn:hover {
+      animation-play-state: paused;
+      transform: rotateY(14deg) scale(1.03);
+    }
+
+    .jar-btn.open {
+      animation-play-state: paused;
+      transform: rotateY(0deg) scale(1.02);
+    }
+
+    @keyframes slow3DSpin {
+      0%   { transform: rotateY(-24deg) rotateX(3deg); }
+      50%  { transform: rotateY(24deg) rotateX(-3deg); }
+      100% { transform: rotateY(-24deg) rotateX(3deg); }
+    }
+
+    #jarLid {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .jar-btn.open #jarLid {
+      transform: translate(-22px, -34px) rotate(-36deg);
+    }
+
+    #peekPaper {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .jar-btn.open #peekPaper {
+      opacity: 1;
+      transform: translateY(-16px);
+    }
+
+    .tap-hint {
+      font-size: 0.86rem;
+      color: var(--pink-dark);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* شريط الرسالة */
+    .ribbon-wrapper {
+      width: 100%;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .ribbon-note {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #fffdfd 0%, #fde7ec 100%);
+      border-top: 3px solid #d47c94;
+      border-bottom: 3px solid #d47c94;
+      border-left: 1px dashed var(--ribbon-border);
+      border-right: 1px dashed var(--ribbon-border);
+      border-radius: 14px;
+      padding: 18px 24px;
+      box-shadow: 0 14px 28px rgba(201, 111, 134, 0.14);
+      transform-origin: top center;
+    }
+
+    .ribbon-note::before,
+    .ribbon-note::after {
+      content: "✦";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pink-dark);
+      font-size: 0.9rem;
+      opacity: 0.65;
+    }
+
+    .ribbon-note::before { right: 10px; }
+    .ribbon-note::after { left: 10px; }
+
+    .ribbon-note.unroll {
+      animation: unrollRibbon 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes unrollRibbon {
+      0% {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-20px) scaleY(0.18);
+      }
+      60% {
+        opacity: 1;
+        max-height: 260px;
+      }
+      100% {
+        opacity: 1;
+        max-height: 300px;
+        transform: translateY(0) scaleY(1);
+      }
+    }
+
+    .note-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background: var(--pink-light);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .note-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-weight: 500;
+      color: var(--warm-text);
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--soft-text);
+      padding-top: 14px;
+      border-top: 1px solid rgba(232, 162, 179, 0.28);
+    }
+
+    .draw-btn {
+      font-family: inherit;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .draw-btn:hover {
+      background: var(--pink-dark);
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #a6858c;
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.15rem;
+      animation: floatUp 1.4s ease-out forwards;
+      z-index: 99;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-90px) scale(1.25); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="badge">مساحة أمان</div>
+
+    <!-- الشاشة 1: رسالة البداية -->
+    <section class="screen active" id="introScreen">
+      <div class="intro-heart">🩷</div>
+      <p class="intro-text">
+        ما أعرف إيش أسوي عشان أخفف ضيقتك أو همك، وقررت أسوي لك الجرة هذي يمكن تخفف عنك ولو بشي بسيط.
+      </p>
+      <button class="next-btn" id="nextBtn">التالي</button>
+    </section>
+
+    <!-- الشاشة 2: الاختيارات -->
+    <section class="screen" id="choicesScreen">
+      <h1>اختاري جرتك الحين</h1>
+      <p class="subtitle">كل جرة فيها كلام مخصوص لها، اختاري اللي تحسينه أقرب لقلبك.</p>
+
+      <div class="choice-grid">
+        <button class="choice-card" data-category="calm">
+          <div class="choice-info">
+            <strong>أحس بتوتر</strong>
+            <span>جرة دافية تهدّي قلبك وتخفف عنك</span>
+          </div>
+          <div class="choice-icon" style="background:#fdecef;">🤍</div>
+        </button>
+
+        <button class="choice-card" data-category="confidence">
+          <div class="choice-info">
+            <strong>أحتاج ثقة</strong>
+            <span>جرة تذكّرك إنك قدها وأقوى مما تتخيلين</span>
+          </div>
+          <div class="choice-icon" style="background:#fdf1e7;">🌸</div>
+        </button>
+
+        <button class="choice-card" data-category="sweet">
+          <div class="choice-info">
+            <strong>كلام لطيف</strong>
+            <span>جرة دلع وضحكة خفيفة مع صحبتك</span>
+          </div>
+          <div class="choice-icon" style="background:#fce4ec;">💗</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- الشاشة 3: الجرة 3D الخاصة بالاختيار -->
+    <section class="screen" id="jarScreen">
+      <div class="top-bar">
+        <button class="back-btn" id="backBtn">→ العودة</button>
+        <span class="note-tag" id="jarCategoryTag" style="margin:0;">أحس بتوتر 🤍</span>
+      </div>
+
+      <div class="scene">
+        <button class="jar-btn" id="jarBtn" aria-label="افتحي الجرة">
+          <svg width="210" height="230" viewBox="0 0 210 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="glassGrad" x1="42" y1="70" x2="168" y2="205" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                <stop offset="45%" stop-color="#FFEFF3" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#F5CBD6" stop-opacity="0.78"/>
+              </linearGradient>
+              <linearGradient id="lidGrad" x1="65" y1="36" x2="145" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F3CBB9"/>
+                <stop offset="55%" stop-color="#DF9F8A"/>
+                <stop offset="100%" stop-color="#C8816C"/>
+              </linearGradient>
+              <linearGradient id="ribbonGrad" x1="56" y1="68" x2="154" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E79BB0"/>
+                <stop offset="50%" stop-color="#D3768F"/>
+                <stop offset="100%" stop-color="#B95A74"/>
+              </linearGradient>
+            </defs>
+
+            <!-- ظل قاعدة الجرة -->
+            <ellipse cx="105" cy="212" rx="54" ry="10" fill="#E3B3C0" opacity="0.45"/>
+
+            <!-- الورقة اللي تطل عند الفتح -->
+            <g id="peekPaper">
+              <rect x="82" y="38" width="46" height="34" rx="7" fill="#FFFDFC" stroke="#E49EB0" stroke-width="2.2"/>
+              <line x1="91" y1="49" x2="119" y2="49" stroke="#E49EB0" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="91" y1="58" x2="112" y2="58" stroke="#F0C2CE" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- غطاء 3D -->
+            <g id="jarLid">
+              <rect x="70" y="38" width="70" height="17" rx="8.5" fill="url(#lidGrad)"/>
+              <rect x="62" y="52" width="86" height="13" rx="6.5" fill="#CF8C77"/>
+              <ellipse cx="105" cy="41" rx="28" ry="3.5" fill="#FFF6F2" opacity="0.65"/>
+            </g>
+
+            <!-- جسم الجرة 3D -->
+            <path d="M62 76C62 70 67 66 73 66H137C143 66 148 70 148 76L160 104V182C160 197 147 208 131 208H79C63 208 50 197 50 182V104L62 76Z" fill="url(#glassGrad)" stroke="#E3AAB9" stroke-width="3.5"/>
+
+            <!-- أوراق مطوية داخل الجرة -->
+            <rect x="70" y="164" width="34" height="19" rx="6" transform="rotate(-14 70 164)" fill="#FAD3DD"/>
+            <rect x="104" y="166" width="34" height="19" rx="6" transform="rotate(12 104 166)" fill="#FCE5D7"/>
+            <rect x="86" y="146" width="36" height="19" rx="6" transform="rotate(6 86 146)" fill="#FCE2EA"/>
+            <rect x="64" y="140" width="32" height="18" rx="6" transform="rotate(-18 64 140)" fill="#FCE5D7"/>
+            <rect x="112" y="140" width="32" height="18" rx="6" transform="rotate(20 112 140)" fill="#FAD3DD"/>
+
+            <!-- شريطة 3D -->
+            <path d="M63 72C82 82 128 82 147 72" stroke="url(#ribbonGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="105" cy="78" r="7" fill="#D3768F"/>
+
+            <!-- لمعة 3D على الزجاج -->
+            <path d="M69 106V174" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" opacity="0.82"/>
+            <path d="M144 114V166" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+
+            <!-- قلب بارز -->
+            <path d="M105 130C105 130 90 120 90 111C90 106.3 93.8 103 98.2 103C101 103 103.5 104.6 105 106.8C106.5 104.6 109 103 111.8 103C116.2 103 120 106.3 120 111C120 120 105 130 105 130Z" fill="#DF7892"/>
+          </svg>
+        </button>
+        <span class="tap-hint">اضغطي على الجرة عشان تنفتح ويطلع الشريط</span>
+      </div>
+
+      <div class="ribbon-wrapper">
+        <div class="ribbon-note" id="noteCard">
+          <span class="note-tag" id="noteTag">جاهزة؟</span>
+          <p class="note-text" id="noteText">
+            اضغطي على الجرة فوق وبيطلع لك شريط مكتوب فيه كلامك.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <span id="counterText">الأوراق المسحوبة: 0</span>
+        <button class="draw-btn" id="drawBtn">اسحبي شريط ثاني</button>
+      </div>
+
+      <div class="footer">مصنوعة بكل حب من صحبتك اللي فخورة فيك دايماً 🩷</div>
+    </section>
+  </main>
+
+  <script>
+    const jarLabels = {
+      calm: "أحس بتوتر 🤍",
+      confidence: "أحتاج ثقة 🌸",
+      sweet: "كلام لطيف 💗"
+    };
+
+    const jarHearts = {
+      calm: ["🤍", "🩷", "✨"],
+      confidence: ["🌸", "✨", "🤍"],
+      sweet: ["💗", "🩷", "🌸"]
+    };
+
+    const notes = {
+      calm: [
+        "أشوفك من بعيد وأدري إنك تعبتي.. تعالي خذي نفس، أنا هنا ومهما صار ما راح أتركك لحالك.",
+        "ودي أمد يدي وأشيل عنك هالثقل كله.. بس بما إن ما بيدي، خذي هالورقة واعتبريها حضن سريع.",
+        "لا يهمك وش يقول التوتر الحين، أنا أعرف قلبك وأعرف إنك أصدق وأجمل من أي ضغط يمر عليك.",
+        "حتى لو اليوم ما أنجزتي ولا شي، ترى محبتي لك ما تنقص ذرة.. أنتِ غالية لذاتك مو لإنتاجيتك.",
+        "القاب يير صعب، بس وجودك فيه يخليني أفتخر فيك كل يوم أكثر من اللي قبله."
+      ],
+      confidence: [
+        "أنا شفتك لما تبدأين من الصفر وتفهمين.. عشان كذا واثقة إنك قدها حتى لو شكّيتي في نفسك.",
+        "عقلك أذكى مما تتخيلين، وأنا أكثر وحدة تشهد إنك إذا حطيتي شي في بالك توصلين له بطريقتك.",
+        "كل نموذج تحلينه اليوم هو خطوة صغيرة.. وأنا أصفّق لك من قلبي على كل مرة قمتي فيها وكملتي.",
+        "ما يهمني وش يطلع في النتيجة كثر ما يهمني إنك تشوفين نفسك بعيني: بطلة وصامدة.",
+        "لو كان فيه مادة اسمها «إصرار»، كان أخذتي فيها 100 وأنا أول من يفتخر فيك."
+      ],
+      sweet: [
+        "إذا خلصتي هالجزء، تعالي نطلع نفضفض ونطلب ماتشا وأضحك معك على قدرات هالسنة.",
+        "ترى أنا أحبك لدرجة إن لو أسئلة الكمي زعلتك، ودي أروح أخاصمهم نيابة عنك وأرجع لك بكوب ماتشا.",
+        "أحلى شي فيك إنك حتى وأنتِ معصبة من التناظر اللفظي تظلين ألطف إنسانة.. يلا بريك ماتشا.",
+        "لو الماتشا تحل التناظر اللفظي كان جبتي الفل مارك من أول ثانية، بس بما إنها ما تحل اشربيها وكملوا مفاوضات.",
+        "أي شي يضغطك اليوم اعتبريه مسموح له يزعل إلا أنتِ.. خذي رشفة ماتشا وكملي بدلع."
+      ]
+    };
+
+    let currentCategory = "calm";
+    let lastNote = "";
+    let count = Number(localStorage.getItem("pink_jar_count") || 0);
+    let closeTimer = null;
+
+    const introScreen = document.getElementById("introScreen");
+    const choicesScreen = document.getElementById("choicesScreen");
+    const jarScreen = document.getElementById("jarScreen");
+    const nextBtn = document.getElementById("nextBtn");
+    const backBtn = document.getElementById("backBtn");
+    const choiceCards = document.querySelectorAll(".choice-card");
+    const jarBtn = document.getElementById("jarBtn");
+    const drawBtn = document.getElementById("drawBtn");
+    const noteCard = document.getElementById("noteCard");
+    const noteTag = document.getElementById("noteTag");
+    const noteText = document.getElementById("noteText");
+    const jarCategoryTag = document.getElementById("jarCategoryTag");
+    const counterText = document.getElementById("counterText");
+
+    counterText.textContent = `الأوراق المسحوبة: ${count}`;
+
+    function showScreen(screenEl) {
+      [introScreen, choicesScreen, jarScreen].forEach(s => s.classList.remove("active"));
+      screenEl.classList.add("active");
+    }
+
+    nextBtn.addEventListener("click", () => showScreen(choicesScreen));
+    backBtn.addEventListener("click", () => {
+      jarBtn.classList.remove("open");
+      showScreen(choicesScreen);
+    });
+
+    choiceCards.forEach(card => {
+      card.addEventListener("click", () => {
+        currentCategory = card.dataset.category;
+        jarCategoryTag.textContent = jarLabels[currentCategory];
+        noteTag.textContent = jarLabels[currentCategory];
+        noteText.textContent = "اضغطي على الجرة فوق وبيطلع لك شريط مكتوب فيه كلامك.";
+        jarBtn.classList.remove("open");
+        lastNote = "";
+        showScreen(jarScreen);
+      });
+    });
+
+    function spawnHearts() {
+      const icons = jarHearts[currentCategory];
+      const rect = jarBtn.getBoundingClientRect();
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement("span");
+        el.className = "floating-heart";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${rect.left + rect.width / 2 + (Math.random() * 80 - 40)}px`;
+        el.style.top = `${rect.top + 55 + (Math.random() * 20 - 10)}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+
+    function pickNote() {
+      const pool = notes[currentCategory];
+      let choice = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1) {
+        while (choice === lastNote) {
+          choice = pool[Math.floor(Math.random() * pool.length)];
+        }
+      }
+      lastNote = choice;
+
+      jarBtn.classList.add("open");
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        jarBtn.classList.remove("open");
+      }, 1700);
+
+      noteCard.classList.remove("unroll");
+      void noteCard.offsetWidth;
+      noteTag.textContent = jarLabels[currentCategory];
+      noteText.textContent = choice;
+      noteCard.classList.add("unroll");
+
+      count++;
+      localStorage.setItem("pink_jar_count", count);
+      counterText.textContent = `الأوراق المسحوبة: ${count}`;
+
+      spawnHearts();
+    }
+
+    jarBtn.addEventListener("click", pickNote);
+    drawBtn.addEventListener("click", pickNote);
+  </script>
+</body>
+</html>
+
+
+
